@@ -1,19 +1,37 @@
-import React, { useContext } from "react";
+import React, { useContext,useState ,useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "../../context/LoginContext";
+import { api } from "../../api";
 
 export function UserDashboard() {
 
   const {user}=useContext(LoginContext);
 
+  const [requests,setRequests]= useState([])
+
+  const fetchRequests=async()=>{
+    try {
+       const response = await api.get(`/requests/${user?.email}`);
+       setRequests(response.data);
+    } catch (error) {
+        console.log(error);  
+    }
+  }
+
+  useEffect(()=>{
+    fetchRequests()
+  },[user])
+
+
+
   const navigate=useNavigate();
   // Static array of requests
-  const requests = [
-    { id: 1, itemType: "Plastic", quantity: 5, status: "PENDING" },
-    { id: 2, itemType: "Paper", quantity: 10, status: "APPROVED" },
-    { id: 3, itemType: "Glass", quantity: 7, status: "REJECTED" },
-    { id: 4, itemType: "Metal", quantity: 3, status: "PENDING" },
-  ];
+  // const requests = [
+  //   { id: 1, itemType: "Plastic", quantity: 5, status: "PENDING" },
+  //   { id: 2, itemType: "Paper", quantity: 10, status: "APPROVED" },
+  //   { id: 3, itemType: "Glass", quantity: 7, status: "REJECTED" },
+  //   { id: 4, itemType: "Metal", quantity: 3, status: "PENDING" },
+  // ];
 
   // Count by status
   const pendingCount = requests.filter(r => r.status === "PENDING").length;
@@ -25,7 +43,7 @@ export function UserDashboard() {
       <div className="card shadow rounded-4 p-4 border-success">
         <h2 className="fw-bold text-success mb-3">User Dashboard</h2>
         <p className="mb-4">
-          Welcome, <strong>{user.name}</strong>
+          Welcome, <strong>{user?.name}</strong>
         </p>
 
         {/* Summary Cards */}

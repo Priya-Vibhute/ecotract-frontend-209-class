@@ -1,15 +1,34 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { api } from "../../api";
+import { LoginContext } from "../../context/LoginContext";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 function RaiseRequest() {
+  const { user } = useContext(LoginContext);
+
   const {
     register,
     handleSubmit,
     formState: { errors },
+    reset
   } = useForm();
 
   // submitHandler
-  const onSubmit=(data)=>{}
+  const onSubmit = async (data) => {
+    try {
+      const response = await api.post(`/requests/${user.email}/add`, data);
+      toast.success("Request raised successfully")
+      reset()
+    } 
+    catch (error) 
+    {
+      console.log(error);
+      toast.error("Something went wrong")
+      
+    }
+  };
 
   return (
     <section className="bg-light py-5">
@@ -74,7 +93,9 @@ function RaiseRequest() {
                       })}
                     ></textarea>
                     {errors.pickupAddress && (
-                      <small>{errors.pickupAddress.message}</small>
+                      <small className="text-danger">
+                        {errors.pickupAddress.message}
+                      </small>
                     )}
                   </div>
 
@@ -93,6 +114,7 @@ function RaiseRequest() {
                 <div className="text-center mt-4">
                   <small className="text-muted">
                     Your request will be reviewed by admin
+                    <Link to={"/user/dashboard"} >dashboard </Link>
                   </small>
                 </div>
               </div>

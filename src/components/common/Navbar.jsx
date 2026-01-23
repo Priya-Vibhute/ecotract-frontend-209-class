@@ -1,6 +1,7 @@
 import React, { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { LoginContext } from '../../context/LoginContext'
+
 function Navbar() {
 
  const {user,isAuthenticated,logout}=useContext(LoginContext)

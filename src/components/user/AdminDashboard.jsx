@@ -1,30 +1,39 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { LoginContext } from "../../context/LoginContext";
+import { api } from "../../api";
 
 export function AdminDashboard() {
   const { user } = useContext(LoginContext);
 
+
+
   // Dummy requests (replace with API fetch later)
-  const [requests, setRequests] = useState([
-    { id: 1, itemType: "Plastic", quantity: 5, status: "PENDING", user: "Rohit" },
-    { id: 2, itemType: "E-Waste", quantity: 2, status: "APPROVED", user: "Anita" },
-    { id: 3, itemType: "Paper", quantity: 10, status: "PENDING", user: "Aman" },
-  ]);
+  const [requests, setRequests] = useState([]);
+
+  const fetchRequests=async()=>{
+    try {
+      const response= await api.get("/requests")
+      setRequests(response.data)
+
+    } catch (error) {
+      console.log(error);
+      
+    }
+  }
+
+
+  useEffect(()=>{
+    fetchRequests();
+  },[])
 
   // Approve request
   const handleApprove = (id) => {
-    setRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: "APPROVED" } : r))
-    );
-    // TODO: Call API to approve request
+    
   };
 
   // Reject request
   const handleReject = (id) => {
-    setRequests((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: "REJECTED" } : r))
-    );
-    // TODO: Call API to reject request
+   
   };
 
   return (
@@ -88,7 +97,7 @@ export function AdminDashboard() {
               {requests.map((r, index) => (
                 <tr key={r.id}>
                   <td>{index + 1}</td>
-                  <td>{r.user}</td>
+                  <td>{r.user.name}</td>
                   <td>{r.itemType}</td>
                   <td>{r.quantity}</td>
                   <td>
