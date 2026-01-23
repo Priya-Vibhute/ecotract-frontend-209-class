@@ -10,6 +10,8 @@ import Login from './components/user/Login'
 import RaiseRequest from './components/user/RaiseRequest'
 import {ToastContainer} from 'react-toastify'
 import { LoginProvider } from './context/LoginContext'
+import UserDashboard from './components/user/UserDashboard'
+import AdminDashboard from './components/user/AdminDashboard'
 
 const routes=createBrowserRouter([
     {
@@ -32,6 +34,14 @@ const routes=createBrowserRouter([
       {
         path:"raise-request",
         element: <RaiseRequest/>
+      },
+      {
+        path:"user/dashboard",
+        element:<UserDashboard/>
+      },
+      {
+        path:"admin/dashboard",
+        element:<AdminDashboard/>
       }
     ]
     }

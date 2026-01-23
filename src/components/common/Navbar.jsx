@@ -37,9 +37,17 @@ function Navbar() {
         </li>
 
         { isAuthenticated ?(
+
+          <>
+
+          <li class="nav-item">
+          <p class="nav-link" href="#">{user.name}</p>
+        </li>
+
           <li class="nav-item ms-lg-3">
-          <Link className="btn btn-light text-success fw-semibold" to="/login">Logout</Link>
+          <button className="btn btn-light text-success fw-semibold" onClick={()=>logout()}>Logout</button>
           </li>
+          </>
         ):(<>
          <li class="nav-item ms-lg-3">
           <Link className="btn btn-light text-success fw-semibold" to="/login">Login</Link>

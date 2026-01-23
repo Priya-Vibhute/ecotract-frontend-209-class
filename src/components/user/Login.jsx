@@ -3,10 +3,13 @@ import { useForm } from "react-hook-form";
 import { api } from "../../api";
 import { toast } from "react-toastify";
 import { LoginContext } from "../../context/LoginContext";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
 
   const {login}=useContext(LoginContext);
+
+  const navigate=useNavigate();
   
   
   // useForm Hook
@@ -30,6 +33,11 @@ function Login() {
     console.log(response);
     login(response.data.userDto,response.data.token)
     toast.success("Login successfull")
+
+    if(response.data.userDto.role.roleName==="ROLE_USER")
+      navigate("/user/dashboard")
+    else
+      navigate("/admin/dashboard")
     
     }
     catch(error)

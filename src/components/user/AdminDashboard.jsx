@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { LoginContext } from "../../context/LoginContext";
 
-function AdminDashboard() {
+export function AdminDashboard() {
   const { user } = useContext(LoginContext);
 
   // Dummy requests (replace with API fetch later)

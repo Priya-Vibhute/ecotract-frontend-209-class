@@ -1,32 +1,35 @@
-import React from 'react';
+import React from "react";
+import { useForm } from "react-hook-form";
 
 function RaiseRequest() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  // submitHandler
+  const onSubmit=(data)=>{}
+
   return (
     <section className="bg-light py-5">
       <div className="container">
         <div className="row justify-content-center">
-
           <div className="col-md-8 col-lg-6">
             <div className="card border-0 shadow-lg rounded-4">
-
               {/* Header */}
               <div className="card-header bg-success text-white text-center py-4 rounded-top-4">
                 <h3 className="fw-bold mb-0">Raise Recycle Request 🌱</h3>
-                <p className="mb-0 small">
-                  Help us recycle responsibly
-                </p>
+                <p className="mb-0 small">Help us recycle responsibly</p>
               </div>
 
               {/* Body */}
               <div className="card-body p-4">
-
-                <form>
+                <form onSubmit={handleSubmit(onSubmit)}>
                   {/* Item Type */}
                   <div className="mb-3">
-                    <label className="form-label fw-semibold">
-                      Item Type
-                    </label>
-                    <select className="form-select">
+                    <label className="form-label fw-semibold">Item Type</label>
+                    <select className="form-select" {...register("itemType")}>
                       <option>Select item type</option>
                       <option>Plastic</option>
                       <option>Paper</option>
@@ -45,7 +48,16 @@ function RaiseRequest() {
                       type="number"
                       className="form-control"
                       placeholder="Enter quantity"
+                      {...register("quantity", {
+                        required: "quantity is required",
+                      })}
                     />
+
+                    {errors.quantity && (
+                      <small className="text-danger">
+                        {errors.quantity.message}
+                      </small>
+                    )}
                   </div>
 
                   {/* Pickup Address */}
@@ -57,7 +69,13 @@ function RaiseRequest() {
                       className="form-control"
                       rows="3"
                       placeholder="Enter pickup address"
+                      {...register("pickupAddress", {
+                        required: "pickupAddress is required",
+                      })}
                     ></textarea>
+                    {errors.pickupAddress && (
+                      <small>{errors.pickupAddress.message}</small>
+                    )}
                   </div>
 
                   {/* Submit */}
@@ -77,11 +95,9 @@ function RaiseRequest() {
                     Your request will be reviewed by admin
                   </small>
                 </div>
-
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { LoginContext } from "../../context/LoginContext";
 
-function UserDashboard() {
+export function UserDashboard() {
+
+  const {user}=useContext(LoginContext);
 
   const navigate=useNavigate();
   // Static array of requests
@@ -22,7 +25,7 @@ function UserDashboard() {
       <div className="card shadow rounded-4 p-4 border-success">
         <h2 className="fw-bold text-success mb-3">User Dashboard</h2>
         <p className="mb-4">
-          Welcome, <strong>John Doe</strong>
+          Welcome, <strong>{user.name}</strong>
         </p>
 
         {/* Summary Cards */}
